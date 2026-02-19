@@ -1,15 +1,11 @@
 from django.urls import path
+from .views import recipe_list, recipe_detail
 
-from .views import index
-from .views import recipes
-from .views import recipe1
-from .views import recipe2
 
 urlpatterns = [
-    path('', index, name='index'),
-    path('recipes/list/', recipes, name="recipes-list"),
-    path('recipe/1/', recipe1, name="recipes-1"),
-    path('recipe/2/', recipe2, name="recipes-2"),
+    path('recipes/list/', recipe_list, name="recipes-list"),
+    path('recipe/<int:id>/', recipe_detail, name="recipe-detail"),
 ]
+
 
 app_name = "ledger" 

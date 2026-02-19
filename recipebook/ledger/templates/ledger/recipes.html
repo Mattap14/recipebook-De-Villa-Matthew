@@ -1,0 +1,13 @@
+{% extends 'ledger/base.html' %}
+{% block title %}{{ recipe.name }}{% endblock %}
+
+{% block content %}
+<h1>Recipe Book</h1>
+<ul>
+    {% for recipe in recipes %}
+        <li>
+            <a href="{{recipe.get_absolute_url}}">{{recipe.name}}</a>
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %}

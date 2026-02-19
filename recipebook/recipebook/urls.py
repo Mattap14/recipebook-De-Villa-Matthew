@@ -16,14 +16,10 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include, path
-from ledger.views import recipes
-from ledger.views import recipe1
-from ledger.views import recipe2
+
+
 
 urlpatterns = [
     path('', include('ledger.urls', namespace="ledger")),
     path('admin/', admin.site.urls),
-    path('recipes/list/', recipes, name="recipes-list"),
-    path('recipe/1/', recipe1, name="recipes-1"),
-    path('recipe/2/', recipe2, name="recipes-2"),
 ]
