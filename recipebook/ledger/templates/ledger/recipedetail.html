@@ -1,8 +1,9 @@
-{% extends 'ledger/base.html' %}
+{% extends 'base.html' %}
 {% block title %}{{ recipe.name }}{% endblock %}
 
 {% block content %}
-<h1>Recipe Book</h1>
+Recipe Details</h2>
+<li>Author: {{ recipe.author.name }}</li>
 <li>{{ recipe.name }}</li>
 <ul>
     {% for ingredient in recipe.ingredients.all %}
