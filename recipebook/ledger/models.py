@@ -3,8 +3,6 @@ from django.urls import reverse
 from django.contrib.auth.models import User
 from useraccounts.models import Profile 
 
-# Create your models here.
-
 class Ingredient(models.Model):
     name = models.CharField(max_length=100)
 
@@ -29,7 +27,6 @@ class Recipe(models.Model):
     def get_absolute_url(self):
         return reverse('ledger:recipe-detail', args=[str(self.id)])
 
-
 class RecipeIngredient(models.Model):
     quantity = models.CharField(max_length=100)
     ingredient = models.ForeignKey(
@@ -42,6 +39,16 @@ class RecipeIngredient(models.Model):
         Recipe, 
         on_delete=models.CASCADE,
         related_name='ingredients'
+    )
+
+class RecipeImage(models.Model):
+    image = models.ImageField(upload_to='images/', null=False, blank=False)
+    description = models.CharField(max_length=255)
+    recipe = models.ForeignKey(
+        Recipe, 
+        on_delete=models.CASCADE,
+        related_name='images',
+        null = True
     )
 
 
