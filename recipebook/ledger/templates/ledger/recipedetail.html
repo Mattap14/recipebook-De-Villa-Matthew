@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% block title %}{{ recipe.name }}{% endblock %}
-
+{% block style %}{% endblock %}
 {% block content %}
 Recipe Details</h2>
 <li>Author: {{ recipe.author.name }}</li>
@@ -10,4 +10,21 @@ Recipe Details</h2>
         <li>{{ ingredient.ingredient.name }} - {{ ingredient.quantity }}</li>
     {% endfor %}
 </ul>
+
+
+<h3>Images</h3>
+<ul>
+    {% for image in recipe.images.all %}
+        <li>
+            <img src="{{ image.image.url }}" alt="{{ image.description }}" width="300">
+            {% if image.description %} <p>{{ image.description }}</p> {% endif %}
+        </li>
+    {% endfor %}
+</ul>
+
+
+{% if user.is_authenticated %}
+    <a href="{% url 'ledger:add-image' recipe.id %}">Upload Image</a>
+{% endif %}
+
 {% endblock %}

@@ -1,6 +1,5 @@
 {% extends 'base.html' %}
 {% block title %}{{ recipe.name }}{% endblock %}
-
 {% block content %}
 Recipe List</h2>
 <ul>
@@ -10,4 +9,5 @@ Recipe List</h2>
         </li>
     {% endfor %}
 </ul>
+<a href="{% url 'ledger:add-recipes' %}">Add Recipe</a>
 {% endblock %}
